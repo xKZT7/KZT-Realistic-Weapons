@@ -2,7 +2,7 @@
 
 All the changes of KZT Realistic Weapons, newest version first.
 
-## 0.9 Beta - first public version
+## 0.9 Beta - first public version (January 1, 2027)
 
 ### Sounds
 - New gunshot sounds for every firearm, with outdoor, indoor and under-bridge versions.
