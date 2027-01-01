@@ -81,6 +81,8 @@ The mod has been tested in game with Vodka and Vodka Continued. The other launch
 
 Every key can be changed in the **Keys** tab of the menu.
 
+With F12 off, gunshots are silent: the original sounds only come back when the mod is not installed, or is disabled in VISE Manager before you start the game.
+
 ## Something is wrong?
 
 <details>
