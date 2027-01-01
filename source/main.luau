@@ -1,8 +1,8 @@
--- KZT Realistic Weapons 0.9 Beta
+-- KZT Realistic Weapons 0.9.1 Beta
 -- Any problem, bug or suggestion? Join us: https://fluxer.gg/3hHRFekd
 
 local TAG = "[RWO]"
-local VERSION = "0.9 Beta"
+local VERSION = "0.9.1 Beta"
 
 do
     local absent = {}
@@ -1045,20 +1045,31 @@ local BULLETS, BULLETS_MAX = 0x95871D8, 100
 local bullets = { base = nil, seen = {}, at = 0, known = -10 }
 
 local function hasFired(other, entry)
-    local since = call("PED::TIME_SINCE_PED_LAST_SHOT", "h->f32", other)
-    local before = entry.since
-    entry.since = since
     local signal = call("PED::IS_PED_SHOOTING", "h->b", other) == true
-    local reset = since ~= nil and before ~= nil and since < before - 0.001 and since < 0.5
     local burst = call("PED::_GET_NUM_ACTIVE_BULLET_BATCHES_FOR_PED", "h->u32", other) or 0
     local flying = call("PED::_GET_NUM_ACTIVE_BULLETS_FOR_PED", "h->u32", other) or 0
-    local sure = signal or reset or burst > 0 or flying > (entry.flying or 0)
-    local guess = entry.bullet == true
+    local sure = signal or burst > 0 or flying > (entry.flying or 0)
+    local guess = false
+    if entry.bullet and not sure then
+        local since = call("PED::TIME_SINCE_PED_LAST_SHOT", "h->f32", other)
+        guess = since ~= nil and since > 0 and since < 1
+    end
     entry.flying, entry.bullet = flying, nil
+    entry.why = if signal then "signal" elseif sure then "own bullet" else "bullet nearby"
     if sure then
         bullets.known = clock
     end
     return sure or guess
+end
+
+bullets.lines, bullets.noted = 0, -10
+function bullets.note(other, ped, entry, distance)
+    if bullets.lines >= 40 or clock - bullets.noted < 3 then
+        return
+    end
+    bullets.lines, bullets.noted = bullets.lines + 1, clock
+    vise.log(string.format("%s shot by another character: %s, %.0f m, %s, fighting the player: %s", TAG, entry.weapon.name,
+        distance, entry.why, tostring(call("PED::IS_PED_IN_COMBAT", "h,h->b", other, ped))))
 end
 
 local function address(b, offset)
@@ -1148,6 +1159,7 @@ local function updateNpcShots(ped, px, py, pz)
                 if room then
                     lap("room for a sound")
                     playShot(other, weapon, silenced, x, y, z + 0.5, true, busy, distance)
+                    bullets.note(other, ped, entry, distance)
                     lap("sound of another character")
                 end
             end
@@ -2882,7 +2894,7 @@ if UI then
             pen += label(letter, pen, y + 40, 27, accent(wave(i * 0.9)), nil, "bold") + 1
         end
         label("Realistic Weapons", pen + 9, y + 40, 24, WHITE, nil, "bold")
-        label("0.9 Beta", right, y + 40, 18, GREY, "right")
+        label(VERSION, right, y + 40, 18, GREY, "right")
         gradient(x + PAD, y + 68, WIDTH - PAD * 2, 2, 5, 1, 4)
 
         local at = x + PAD
@@ -2998,7 +3010,7 @@ if UI then
             local fade = between(age / 0.35) * (1 - between((age - GLIDE - 0.05) / 0.58))
             local scale = 1 - 0.2 * glide
             local signSize, size = 46 * scale, 40 * scale
-            local name, enjoy = "Realistic Weapons 0.9.", "Enjoy"
+            local name, enjoy = "Realistic Weapons 0.9.1.", "Enjoy"
             local sign = 0
             for _, letter in { "K", "Z", "T" } do
                 sign += Draw.measure(letter, signSize, "bold") + 1
@@ -3399,5 +3411,5 @@ vise.on_unload(function(reason)
     end
 end)
 
-vise.log(TAG .. " loaded: KZT Realistic Weapons " .. VERSION .. ", v81, VISE "
+vise.log(TAG .. " loaded: KZT Realistic Weapons " .. VERSION .. ", v82, VISE "
     .. (if vise.version then tostring(vise.version().version) else "?") .. " (menu: " .. keyName(config.touches.menu) .. ")")
