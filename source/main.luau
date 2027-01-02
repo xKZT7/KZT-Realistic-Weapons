@@ -1,8 +1,8 @@
--- KZT Realistic Weapons 0.9.2 Beta
+-- KZT Realistic Weapons 0.9.3 Beta
 -- Any problem, bug or suggestion? Join us: https://fluxer.gg/3hHRFekd
 
 local TAG = "[RWO]"
-local VERSION = "0.9.2 Beta"
+local VERSION = "0.9.3 Beta"
 
 do
     local absent = {}
@@ -2117,7 +2117,7 @@ local SUPPRESSORS = {
     [0xC4E9D4ED] = { 0x5CAB5062 },
 }
 
-local names = { queue = {}, index = 1, later = {}, shown = {}, count = 0, pass = 0, at = 0 }
+local names = { index = 1, set = {}, replaced = {}, pass = 0, at = 0, errors = 0, line = nil, lines = 0 }
 do
     local GUNS = {
         { 0x63701876, 0x79ED8F18, "Colt M1911A1", "M1911A1", { "Duke 1922" }, {} },
@@ -2218,8 +2218,8 @@ do
     }
     local list, out = {}, buffer.create(512)
     for _, gun in GUNS do
-        table.insert(list, { label = gun[1], real = gun[3], find = gun[5], whole = true })
-        table.insert(list, { label = gun[2], real = gun[3], find = gun[5] })
+        table.insert(list, { label = gun[1], real = gun[3], find = gun[5], whole = true, base = true })
+        table.insert(list, { label = gun[2], real = gun[3], find = gun[5], base = true })
     end
     for _, gun in GUNS do
         for i = 1, #gun[6], 2 do
@@ -2231,38 +2231,133 @@ do
         end
     end
 
-    local function show(entry)
-        local length = vise.native.call("VISE::_GET_TEXT_LABEL", "u32,buf,i32->i32", entry.label, out, 512) or 0
-        if length <= 0 then
-            return false
+    local function plain(text)
+        text = string.gsub(text, "\194\160", " ")
+        text = string.gsub(text, "\226\128\175", " ")
+        text = string.gsub(text, "\226\128[\144\145]", "-")
+        return text
+    end
+
+    local function isLatin(lead)
+        return lead ~= nil and ((lead >= 0xC3 and lead <= 0xCA) or lead == 0xE1 or (lead < 0x80 and string.find(string.char(lead), "%w") ~= nil))
+    end
+
+    local function locate(text, old)
+        local pattern = string.gsub(string.gsub(old, "[^%w \128-\255]", "%%%0"), "%%?[ %-]", "[ %%-]?")
+        local at = 1
+        while true do
+            local from, to = string.find(text, pattern, at)
+            if not from then
+                return nil
+            end
+            local before = from - 1
+            while before > 0 and bit32.band(string.byte(text, before), 0xC0) == 0x80 do
+                before -= 1
+            end
+            if not isLatin(if before > 0 then string.byte(text, before) else nil) and not isLatin(string.byte(text, to + 1)) then
+                return from, to
+            end
+            at = from + 1
         end
-        local words = buffer.readstring(out, 0, length)
-        local new = if entry.whole then entry.real else nil
+    end
+
+    local function renamed(entry, words)
+        local seen = plain(words)
+        if entry.base and string.find(seen, "[\206-\224\227-\239]") then
+            return entry.real
+        end
         for _, old in entry.find do
-            local from, to = string.find(words, old, 1, true)
+            local from, to = locate(seen, old)
+            if not from and (#old >= 5 or string.find(old, "%d")) then
+                from, to = locate(string.lower(seen), string.lower(old))
+            end
             if from then
-                new = string.sub(words, 1, from - 1) .. entry.real .. string.sub(words, to + 1)
-                break
+                return string.sub(seen, 1, from - 1) .. entry.real .. string.sub(seen, to + 1)
             end
         end
-        if not new then
-            return true
-        end
-        local text = buffer.create(#new + 1)
-        buffer.writestring(text, 0, new)
-        if vise.native.call("VISE::_SET_TEXT_LABEL", "u32,buf->b", entry.label, text) ~= true then
+        return if entry.base then entry.real else nil
+    end
+
+    local function replace(entry)
+        local ui = vise.gameui
+        if not entry.base or not ui or not ui.text_override then
             return false
         end
-        names.count += if names.shown[entry.label] then 0 else 1
-        names.shown[entry.label] = true
-        return true
+        local signed = if entry.label >= 0x80000000 then entry.label - 0x100000000 else entry.label
+        if call("HUD::DOES_TEXT_LABEL_EXIST", "i32->b", signed) ~= true then
+            return false
+        end
+        local ok, done = pcall(ui.text_override, entry.label, entry.real)
+        return ok and done == true
+    end
+
+    local function show(entry)
+        if entry.replaced then
+            return "shown"
+        end
+        local length = vise.native.call("VISE::_GET_TEXT_LABEL", "u32,buf,i32->i32", entry.label, out, 512) or 0
+        if length <= 0 then
+            if names.pass >= 1 and replace(entry) then
+                entry.replaced = true
+                names.replaced[entry.label] = true
+                return "shown"
+            end
+            return "absent"
+        end
+        local words = buffer.readstring(out, 0, length)
+        if words == entry.new then
+            return "shown"
+        end
+        if words ~= entry.words then
+            entry.words, entry.new, entry.text = words, renamed(entry, words), nil
+            if entry.new then
+                entry.text = buffer.create(#entry.new + 1)
+                buffer.writestring(entry.text, 0, entry.new)
+            end
+        end
+        if not entry.text then
+            return "other"
+        end
+        if vise.native.call("VISE::_SET_TEXT_LABEL", "u32,buf->b", entry.label, entry.text) ~= true then
+            return "absent"
+        end
+        names.set[entry.label] = true
+        return "shown"
     end
 
     function names.hide()
-        for label in names.shown do
+        for label in names.set do
             vise.native.call("VISE::_CLEAR_TEXT_LABEL", "u32->b", label)
         end
-        names.shown, names.count = {}, 0
+        for label in names.replaced do
+            pcall(vise.gameui.text_clear, label)
+        end
+        for _, entry in list do
+            entry.replaced = nil
+        end
+        names.set, names.replaced = {}, {}
+    end
+
+    local function explain()
+        local pack = ""
+        local function note(text)
+            if #pack + #text > 200 then
+                vise.log(TAG .. " weapon names " .. pack)
+                pack = ""
+            end
+            pack ..= (if pack == "" then "" else " | ") .. text
+        end
+        for _, entry in list do
+            if entry.state == "other" then
+                note(string.format("%s: '%s'", entry.real, tostring(entry.words)))
+            elseif entry.state == "absent" then
+                note(string.format("%s: missing %08X", entry.real, entry.label))
+            end
+        end
+        if pack ~= "" then
+            vise.log(TAG .. " weapon names " .. pack)
+            names.explained = true
+        end
     end
 
     vise.on_tick(function()
@@ -2272,36 +2367,51 @@ do
         local ok, why = pcall(function()
             if names.on ~= enabled then
                 names.on = enabled
-                names.queue, names.index, names.later, names.pass, names.at = if enabled then list else {}, 1, {}, 0, 0
+                names.index, names.pass, names.at = 1, 0, 0
                 if not enabled then
                     names.hide()
                 end
             end
-            if clock < names.at then
+            if not enabled or clock < names.at then
                 return
             end
-            for _ = 1, 30 do
-                local entry = names.queue[names.index]
+            for _ = 1, if names.pass < 2 then 30 else 4 do
+                local entry = list[names.index]
                 if not entry then
                     break
                 end
                 names.index += 1
-                if not show(entry) then
-                    table.insert(names.later, entry)
-                end
+                entry.state = show(entry)
             end
-            if names.index > #names.queue and #names.queue > 0 then
+            if names.index > #list then
                 names.pass += 1
-                if names.pass == 1 or #names.later == 0 then
-                    vise.log(string.format("%s real weapon names: %d shown, %d not ready", TAG, names.count, #names.later))
+                names.errors = 0
+                local sum = { shown = 0, other = 0, absent = 0, replaced = 0 }
+                for _, entry in list do
+                    sum[entry.state] += 1
+                    sum.replaced += if entry.replaced then 1 else 0
                 end
-                names.queue = if names.pass < 20 then names.later else {}
-                names.later, names.index, names.at = {}, 1, clock + math.min(5 * names.pass, 60)
+                local line = string.format("%d shown (%d replaced), %d in other words, %d not ready",
+                    sum.shown, sum.replaced, sum.other, sum.absent)
+                if line ~= names.line and names.lines < 12 then
+                    names.line = line
+                    names.lines += 1
+                    vise.log(string.format("%s real weapon names: %s, language %08X", TAG, line,
+                        bit32.band(call("LOCALIZATION::GET_CURRENT_LANGUAGE", "->i32") or 0, 0xFFFFFFFF)))
+                end
+                if names.pass == 4 and not names.explained then
+                    explain()
+                end
+                names.index, names.at = 1, clock + (if names.pass < 4 then 5 else 15)
             end
         end)
         if not ok then
-            names.bad = true
-            vise.log(TAG .. " real weapon names need a newer VISE: " .. tostring(why))
+            names.errors += 1
+            names.index, names.at = 1, clock + 15
+            if names.errors >= 4 then
+                names.bad = true
+                vise.log(TAG .. " real weapon names need a newer VISE: " .. tostring(why))
+            end
         end
     end)
 end
@@ -3398,7 +3508,7 @@ if UI then
             local fade = between(age / 0.35) * (1 - between((age - GLIDE - 0.05) / 0.58))
             local scale = 1 - 0.2 * glide
             local signSize, size = 46 * scale, 40 * scale
-            local name, enjoy = "Realistic Weapons 0.9.2.", "Enjoy"
+            local name, enjoy = "Realistic Weapons 0.9.3.", "Enjoy"
             local sign = 0
             for _, letter in { "K", "Z", "T" } do
                 sign += Draw.measure(letter, signSize, "bold") + 1
@@ -3811,5 +3921,5 @@ vise.on_unload(function(reason)
     end
 end)
 
-vise.log(TAG .. " loaded: KZT Realistic Weapons " .. VERSION .. ", v89, VISE "
+vise.log(TAG .. " loaded: KZT Realistic Weapons " .. VERSION .. ", v93, VISE "
     .. (if vise.version then tostring(vise.version().version) else "?") .. " (menu: " .. keyName(config.touches.menu) .. ")")

@@ -3,6 +3,15 @@
 All notable changes to KZT Realistic Weapons, newest version first.
 Every version can be downloaded from the [releases](../../releases) page.
 
+## [0.9.3 Beta] - 2027-01-02
+
+### Fixed
+- **Real weapon names when the game is not in English.** In French, 94 of the 298 names kept the original words, including most base weapons. The mod no longer depends on the language of the game. Checked in the game in English and French; reports for the other languages are welcome.
+- The names come back by themselves if the game reloads its texts.
+
+### Changed
+- `vise.log` now shows the language of the game, and the names the mod could not change.
+
 ## [0.9.2 Beta] - 2027-01-02
 
 ### Added
@@ -40,6 +49,7 @@ First public version.
 - Tested in game with Vodka and Vodka Continued. Reports for the other launchers are welcome.
 - With "Never wanted", the search area can take a moment to disappear.
 
+[0.9.3 Beta]: ../../releases/tag/v0.9.3-beta
 [0.9.2 Beta]: ../../releases/tag/v0.9.2-beta
 [0.9.1 Beta]: ../../releases/tag/v0.9.1-beta
 [0.9 Beta]: ../../releases/tag/v0.9-beta
