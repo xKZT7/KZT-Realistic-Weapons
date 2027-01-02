@@ -1,8 +1,8 @@
--- KZT Realistic Weapons 0.9.1 Beta
+-- KZT Realistic Weapons 0.9.2 Beta
 -- Any problem, bug or suggestion? Join us: https://fluxer.gg/3hHRFekd
 
 local TAG = "[RWO]"
-local VERSION = "0.9.1 Beta"
+local VERSION = "0.9.2 Beta"
 
 do
     local absent = {}
@@ -50,130 +50,128 @@ local STYLES = {
         } },
 }
 
-local MAX_EFFECTS = 6
-
 local WEAPONS = {
-    [0x5875B5DC] = { name = "pistol", son = "pistolet", variantes = 6,
+    [0x5875B5DC] = { name = "Glock 17", son = "pistolet", variantes = 6,
         pause = 0.1, canon = 0.2, portee = 15, force = 500, taille = 1,
         muet = "silencieux", filet = { taille = 0.5, alpha = 0.6, duree = 0.7, attente = 0.2 } },
-    [0x5DD5E66D] = { name = "assault rifle", son = "assaut", variantes = 9,
+    [0x5DD5E66D] = { name = "AKM", son = "assaut", variantes = 9,
         pause = 0.06, canon = 0.5, portee = 15, force = 600, taille = 1.2, muet = "silencieuxgros" },
-    [0x13A8DC79] = { name = "sniper rifle", son = "precision", variantes = 4,
+    [0x13A8DC79] = { name = "Remington 700", son = "precision", variantes = 4,
         pause = 0.5, canon = 0.8, portee = 20, force = 800, taille = 1.7, bouffee = true, muet = "silencieuxecho" },
-    [0x63701876] = { name = "Duke 1922", son = "duke1922", variantes = 4, pause = 0.1, canon = 0.2,
+    [0x63701876] = { name = "Colt M1911A1", son = "duke1922", variantes = 4, pause = 0.1, canon = 0.2,
         portee = 15, force = 500, taille = 1, muet = "silencieux",
         filet = { taille = 0.5, alpha = 0.6, duree = 0.7, attente = 0.2 } },
-    [0x29EB8AE0] = { name = "Fairview Kalinga .50", son = "kalinga", variantes = 4, pause = 0.15, canon = 0.22,
+    [0x29EB8AE0] = { name = "Desert Eagle .50", son = "kalinga", variantes = 4, pause = 0.15, canon = 0.22,
         portee = 16, force = 560, taille = 1.1, muet = "silencieux",
         filet = { taille = 0.55, alpha = 0.65, duree = 0.8, attente = 0.2 } },
-    [0xB46F4EFE] = { name = "Girardi ES18", son = "es18", variantes = 5, pause = 0.045, canon = 0.2,
+    [0xB46F4EFE] = { name = "Beretta 93R", son = "es18", variantes = 5, pause = 0.045, canon = 0.2,
         portee = 15, force = 500, taille = 1, muet = "silencieux",
         filet = { taille = 0.5, alpha = 0.6, duree = 0.7, attente = 0.25 } },
-    [0x362C337E] = { name = "Girardi ES9", son = "es9", variantes = 5, pause = 0.1, canon = 0.2,
+    [0x362C337E] = { name = "Beretta 92FS", son = "es9", variantes = 5, pause = 0.1, canon = 0.2,
         portee = 15, force = 500, taille = 1, muet = "silencieux",
         filet = { taille = 0.5, alpha = 0.6, duree = 0.7, attente = 0.2 } },
-    [0x58A6DAA2] = { name = "Klose K17 MCD", son = "k17mcd", variantes = 6, pause = 0.045, canon = 0.2,
+    [0x58A6DAA2] = { name = "Glock 17 Switch", son = "k17mcd", variantes = 6, pause = 0.045, canon = 0.2,
         portee = 15, force = 500, taille = 1, muet = "silencieux",
         filet = { taille = 0.5, alpha = 0.6, duree = 0.7, attente = 0.25 } },
-    [0x9FCAD864] = { name = "Schlamm DRX", son = "drx", variantes = 4, pause = 0.1, canon = 0.2,
+    [0x9FCAD864] = { name = "Smith & Wesson M&P9", son = "drx", variantes = 4, pause = 0.1, canon = 0.2,
         portee = 15, force = 500, taille = 1, muet = "silencieux",
         filet = { taille = 0.5, alpha = 0.6, duree = 0.7, attente = 0.2 } },
-    [0xA0F6D6A7] = { name = "Scorpio Nipper .38", son = "nipper", variantes = 4, pause = 0.1, canon = 0.2,
+    [0xA0F6D6A7] = { name = "Bersa Thunder 380", son = "nipper", variantes = 4, pause = 0.1, canon = 0.2,
         portee = 15, force = 500, taille = 1, gain = 0.92, muet = "silencieux",
         filet = { taille = 0.5, alpha = 0.6, duree = 0.7, attente = 0.2 } },
-    [0x63900E61] = { name = "Duke Mustang .357", son = "rev357", variantes = 4, pause = 0.15, canon = 0.22,
+    [0x63900E61] = { name = "Colt Python", son = "rev357", variantes = 4, pause = 0.15, canon = 0.22,
         portee = 16, force = 560, taille = 1.1, muet = "silencieux",
         filet = { taille = 0.55, alpha = 0.65, duree = 0.8, attente = 0.2 } },
-    [0xB0942FB7] = { name = "Hawk & Little .38", son = "rev38", variantes = 4, pause = 0.15, canon = 0.22,
+    [0xB0942FB7] = { name = "S&W Model 10", son = "rev38", variantes = 4, pause = 0.15, canon = 0.22,
         portee = 16, force = 560, taille = 1.1, muet = "silencieux",
         filet = { taille = 0.55, alpha = 0.65, duree = 0.8, attente = 0.2 } },
-    [0x796A1F2A] = { name = "Hawk & Little Morgan", son = "morgan", variantes = 4, pause = 0.15, canon = 0.22,
+    [0x796A1F2A] = { name = "S&W Model 29", son = "morgan", variantes = 4, pause = 0.15, canon = 0.22,
         portee = 16, force = 560, taille = 1.1, muet = "silencieux",
         filet = { taille = 0.55, alpha = 0.65, duree = 0.8, attente = 0.2 } },
-    [0xA96D4140] = { name = "Scorpio Akulus", son = "akulus", variantes = 4, pause = 0.15, canon = 0.22,
+    [0xA96D4140] = { name = "Taurus Raging Hunter", son = "akulus", variantes = 4, pause = 0.15, canon = 0.22,
         portee = 16, force = 560, taille = 1.1, muet = "silencieux",
         filet = { taille = 0.55, alpha = 0.65, duree = 0.8, attente = 0.2 } },
-    [0x40C2BFB8] = { name = "Wortham WCR1", son = "wcr1", variantes = 4, pause = 0.15, canon = 0.22,
+    [0x40C2BFB8] = { name = "S&W Model 642", son = "wcr1", variantes = 4, pause = 0.15, canon = 0.22,
         portee = 16, force = 560, taille = 1.1, gain = 0.95, muet = "silencieux",
         filet = { taille = 0.55, alpha = 0.65, duree = 0.8, attente = 0.2 } },
-    [0x78F78BAD] = { name = "AdB PD-90", son = "smg57", variantes = 6, pause = 0.045, canon = 0.3,
+    [0x78F78BAD] = { name = "FN P90", son = "smg57", variantes = 6, pause = 0.045, canon = 0.3,
         portee = 14, force = 480, taille = 1, gain = 0.95, muet = "silencieux",
         filet = { taille = 0.6, alpha = 0.7, duree = 0.8, attente = 0.25 } },
-    [0x5EA6E528] = { name = "BZI Vatra", son = "smg45", variantes = 6, pause = 0.045, canon = 0.3,
+    [0x5EA6E528] = { name = "IMI Uzi", son = "smg45", variantes = 6, pause = 0.045, canon = 0.3,
         portee = 14, force = 480, taille = 1, muet = "silencieux",
         filet = { taille = 0.6, alpha = 0.7, duree = 0.8, attente = 0.25 } },
-    [0x3B209582] = { name = "Deever Tech DSG", son = "ar9", variantes = 4, pause = 0.045, canon = 0.3,
+    [0x3B209582] = { name = "B&T MP9", son = "ar9", variantes = 4, pause = 0.045, canon = 0.3,
         portee = 14, force = 480, taille = 1, muet = "silencieux",
         filet = { taille = 0.6, alpha = 0.7, duree = 0.8, attente = 0.25 } },
-    [0x42A2194A] = { name = "Schlamm DW-9", son = "dw9", variantes = 5, pause = 0.045, canon = 0.3,
+    [0x42A2194A] = { name = "B&T APC9K", son = "dw9", variantes = 5, pause = 0.045, canon = 0.3,
         portee = 14, force = 480, taille = 1, muet = "silencieux",
         filet = { taille = 0.6, alpha = 0.7, duree = 0.8, attente = 0.25 } },
-    [0x9B877501] = { name = "Vom Feuer VF5", son = "smg9", variantes = 6, pause = 0.045, canon = 0.3,
+    [0x9B877501] = { name = "H&K MP5A3", son = "smg9", variantes = 6, pause = 0.045, canon = 0.3,
         portee = 14, force = 480, taille = 1, muet = "silencieux",
         filet = { taille = 0.6, alpha = 0.7, duree = 0.8, attente = 0.25 } },
-    [0xEDDA1BF8] = { name = "Vom Feuer VF5C", son = "vf5c", variantes = 6, pause = 0.045, canon = 0.3,
+    [0xEDDA1BF8] = { name = "H&K MP5K", son = "vf5c", variantes = 6, pause = 0.045, canon = 0.3,
         portee = 14, force = 480, taille = 1, muet = "silencieux",
         filet = { taille = 0.6, alpha = 0.7, duree = 0.8, attente = 0.25 } },
-    [0x241C85A2] = { name = "Wortham W-10", son = "w10", variantes = 5, pause = 0.045, canon = 0.3,
+    [0x241C85A2] = { name = "Ingram MAC-10", son = "w10", variantes = 5, pause = 0.045, canon = 0.3,
         portee = 14, force = 480, taille = 1, muet = "silencieux",
         filet = { taille = 0.6, alpha = 0.7, duree = 0.8, attente = 0.25 } },
-    [0x817F229B] = { name = "Zhang Wu Type 9", son = "type9", variantes = 5, pause = 0.045, canon = 0.3,
+    [0x817F229B] = { name = "Intratec TEC-9", son = "type9", variantes = 5, pause = 0.045, canon = 0.3,
         portee = 14, force = 480, taille = 1, muet = "silencieux",
         filet = { taille = 0.6, alpha = 0.7, duree = 0.8, attente = 0.25 } },
-    [0x73C0E6BD] = { name = "Fortune & Son Gorse 425", son = "gorse", variantes = 4, pause = 0.3, canon = 0.65,
+    [0x73C0E6BD] = { name = "Remington 870 TAC-14", son = "gorse", variantes = 4, pause = 0.3, canon = 0.65,
         portee = 17, force = 700, taille = 1.5, muet = "silencieuxgros" },
-    [0xF238661C] = { name = "Fortune & Son Moreland 850", son = "pompe", variantes = 4, pause = 0.3, canon = 0.65,
+    [0xF238661C] = { name = "Remington 870", son = "pompe", variantes = 4, pause = 0.3, canon = 0.65,
         portee = 17, force = 700, taille = 1.5, muet = "silencieuxgros" },
-    [0x2E40179C] = { name = "Girardi AZ1200", son = "semi12", variantes = 4, pause = 0.1, canon = 0.65,
+    [0x2E40179C] = { name = "Beretta A391 Xtrema2", son = "semi12", variantes = 4, pause = 0.1, canon = 0.65,
         portee = 17, force = 700, taille = 1.4, muet = "silencieuxgros" },
-    [0xA4C51AAE] = { name = "Girardi Super400", son = "super400", variantes = 4, pause = 0.1, canon = 0.65,
+    [0xA4C51AAE] = { name = "Benelli M4", son = "super400", variantes = 4, pause = 0.1, canon = 0.65,
         portee = 17, force = 700, taille = 1.4, muet = "silencieuxgros" },
-    [0x218CBD7D] = { name = "Girardi Verro", son = "verro", variantes = 4, pause = 0.1, canon = 0.65,
+    [0x218CBD7D] = { name = "Beretta A391 Short", son = "verro", variantes = 4, pause = 0.1, canon = 0.65,
         portee = 17, force = 700, taille = 1.4, muet = "silencieuxgros" },
-    [0x8A47693C] = { name = "Goodwin Comshot 12", son = "comshot", variantes = 4, pause = 0.1, canon = 0.65,
+    [0x8A47693C] = { name = "Franchi SPAS-12", son = "comshot", variantes = 4, pause = 0.1, canon = 0.65,
         portee = 17, force = 700, taille = 1.4, muet = "silencieuxgros" },
-    [0x62315124] = { name = "Kozlov KVGA-12", son = "kvga", variantes = 4, pause = 0.1, canon = 0.65,
+    [0x62315124] = { name = "Saiga-12K", son = "kvga", variantes = 4, pause = 0.1, canon = 0.65,
         portee = 17, force = 700, taille = 1.4, muet = "silencieuxgros" },
-    [0x6EE185AC] = { name = "Mason & Keen Longshot", son = "double", variantes = 4, pause = 0.1, canon = 0.65,
+    [0x6EE185AC] = { name = "Beretta DT11", son = "double", variantes = 4, pause = 0.1, canon = 0.65,
         portee = 17, force = 700, taille = 1.4, muet = "silencieuxgros" },
-    [0xDD26FA33] = { name = "Mason & Keen Shortstraw", son = "scie", variantes = 4, pause = 0.12, canon = 0.35,
+    [0xDD26FA33] = { name = "Beretta DT11 Sawed-Off", son = "scie", variantes = 4, pause = 0.12, canon = 0.35,
         portee = 18, force = 760, taille = 1.6, muet = "silencieuxgros" },
-    [0x3A7F4DE1] = { name = "Shrewsbury Drifter", son = "drifter", variantes = 4, pause = 0.3, canon = 0.65,
+    [0x3A7F4DE1] = { name = "Stevens 311", son = "drifter", variantes = 4, pause = 0.3, canon = 0.65,
         portee = 17, force = 700, taille = 1.5, muet = "silencieuxgros" },
-    [0xF6A49C8C] = { name = "Shrewsbury Hobo", son = "hobo", variantes = 4, pause = 0.12, canon = 0.35,
+    [0xF6A49C8C] = { name = "Stevens 311 Sawed-Off", son = "hobo", variantes = 4, pause = 0.12, canon = 0.35,
         portee = 18, force = 760, taille = 1.6, muet = "silencieuxgros" },
-    [0xD20C3144] = { name = "AdB FRA", son = "bataille", variantes = 6, pause = 0.05, canon = 0.5,
+    [0xD20C3144] = { name = "FN FAL", son = "bataille", variantes = 6, pause = 0.05, canon = 0.5,
         portee = 15, force = 600, taille = 1.2, muet = "silencieuxgros" },
-    [0x298D4E30] = { name = "Duke 556", son = "ar15", variantes = 4, pause = 0.05, canon = 0.5,
+    [0x298D4E30] = { name = "Colt M4A1", son = "ar15", variantes = 4, pause = 0.05, canon = 0.5,
         portee = 15, force = 600, taille = 1.2, muet = "silencieuxgros" },
-    [0x1CDD313E] = { name = "Hillinger Heathen", son = "heathen", variantes = 4, pause = 0.05, canon = 0.5,
+    [0x1CDD313E] = { name = "Springfield Hellion", son = "heathen", variantes = 4, pause = 0.05, canon = 0.5,
         portee = 15, force = 600, taille = 1.2, gain = 0.82, muet = "silencieuxgros" },
-    [0x01B42DD9] = { name = "Kozlov Hind", son = "hind", variantes = 6, pause = 0.05, canon = 0.5,
+    [0x01B42DD9] = { name = "Micro Draco", son = "hind", variantes = 6, pause = 0.05, canon = 0.5,
         portee = 15, force = 600, taille = 1.2, muet = "silencieuxgros" },
-    [0xB371B958] = { name = "Vom Feuer VF-G1", son = "vfg1", variantes = 4, pause = 0.05, canon = 0.5,
+    [0xB371B958] = { name = "H&K HK433", son = "vfg1", variantes = 4, pause = 0.05, canon = 0.5,
         portee = 15, force = 600, taille = 1.2, muet = "silencieuxgros" },
-    [0xE685E32F] = { name = "Hawk & Little Mediator", son = "sks", variantes = 6, pause = 0.08, canon = 0.6,
+    [0xE685E32F] = { name = "Ruger PC Carbine", son = "sks", variantes = 6, pause = 0.08, canon = 0.6,
         portee = 16, force = 640, taille = 1.3, muet = "silencieuxgros" },
-    [0xACBF3E81] = { name = "Hillinger M306", son = "dmr", variantes = 4, pause = 0.08, canon = 0.6,
+    [0xACBF3E81] = { name = "Springfield M1A", son = "dmr", variantes = 4, pause = 0.08, canon = 0.6,
         portee = 16, force = 640, taille = 1.3, gain = 0.78, muet = "silencieuxgros" },
-    [0xCF339C0D] = { name = "Hillinger M306 TMR", son = "m306tmr", variantes = 4, pause = 0.08, canon = 0.6,
+    [0xCF339C0D] = { name = "Mk 14 EBR", son = "m306tmr", variantes = 4, pause = 0.08, canon = 0.6,
         portee = 16, force = 640, taille = 1.3, muet = "silencieuxgros" },
-    [0x77080F3E] = { name = "Wortham W-14", son = "levier", variantes = 4, pause = 0.08, canon = 0.6,
+    [0x77080F3E] = { name = "Ruger Mini-14", son = "levier", variantes = 4, pause = 0.08, canon = 0.6,
         portee = 16, force = 640, taille = 1.3, muet = "silencieuxgros" },
-    [0x5694B416] = { name = "Wortham W-22", son = "lr22", variantes = 4, pause = 0.08, canon = 0.5,
+    [0x5694B416] = { name = "Ruger 10/22", son = "lr22", variantes = 4, pause = 0.08, canon = 0.5,
         portee = 10, force = 250, taille = 0.6, gain = 1.1, muet = "silencieux",
         filet = { taille = 0.5, alpha = 0.5, duree = 0.6, attente = 0.2 } },
-    [0xF6F083A9] = { name = "Fairview FF-50", son = "cal50", variantes = 5, pause = 0.3, canon = 0.8,
+    [0xF6F083A9] = { name = "GM6 Lynx", son = "cal50", variantes = 5, pause = 0.3, canon = 0.8,
         portee = 20, force = 800, taille = 1.7, gain = 1.1, bouffee = true, muet = "silencieuxgros" },
-    [0x2F824957] = { name = "Fairview FF-SR", son = "ffsr", variantes = 4, pause = 0.3, canon = 0.8,
+    [0x2F824957] = { name = "Remington MSR", son = "ffsr", variantes = 4, pause = 0.3, canon = 0.8,
         portee = 20, force = 800, taille = 1.7, bouffee = true, muet = "silencieuxgros" },
-    [0x3DB03763] = { name = "Shrewsbury SM-69", son = "mosin", variantes = 4, pause = 0.3, canon = 0.8,
+    [0x3DB03763] = { name = "Remington 700 PSS", son = "mosin", variantes = 4, pause = 0.3, canon = 0.8,
         portee = 20, force = 800, taille = 1.7, bouffee = true, muet = "silencieuxecho" },
-    [0xC4E9D4ED] = { name = "Shrewsbury SMS-01", son = "sms01", variantes = 4, pause = 0.3, canon = 0.8,
+    [0xC4E9D4ED] = { name = "Remington 700 AICS", son = "sms01", variantes = 4, pause = 0.3, canon = 0.8,
         portee = 20, force = 800, taille = 1.7, bouffee = true, muet = "silencieuxlong" },
-    [0xD1882243] = { name = "AdB M350 Combat MG", son = "lmg", variantes = 4, pause = 0.05, canon = 0.65,
+    [0xD1882243] = { name = "FN M249", son = "lmg", variantes = 4, pause = 0.05, canon = 0.65,
         portee = 17, force = 680, taille = 1.4, muet = "silencieuxgros" },
-    [0xF2FB85F4] = { name = "Goodwin LMG 6", son = "lmg6", variantes = 6, pause = 0.05, canon = 0.65,
+    [0xF2FB85F4] = { name = "M60E6", son = "lmg6", variantes = 6, pause = 0.05, canon = 0.65,
         portee = 17, force = 680, taille = 1.4, muet = "silencieuxgros" },
 }
 
@@ -223,6 +221,8 @@ local function resetConfig()
     config.pointeur = 1
     config.muet = 1
     config.pont = 1
+    config.zone = 1
+    config.tireurs = true
     config.types = {}
     config.cote = 1
     config.bulles = true
@@ -244,7 +244,7 @@ local function loadConfig()
     if not ok or type(saved) ~= "table" then
         return
     end
-    for _, field in { "volume", "flash", "fumee", "pnj", "muet", "pont" } do
+    for _, field in { "volume", "flash", "fumee", "pnj", "muet", "pont", "zone" } do
         local value = saved[field]
         if type(value) == "number" and value >= 0 and value <= 2 then
             config[field] = value
@@ -256,7 +256,7 @@ local function loadConfig()
     if type(saved.pointeur) == "number" and saved.pointeur >= 0.2 and saved.pointeur <= 2 then
         config.pointeur = saved.pointeur
     end
-    for _, field in { "echo", "dieu", "focus", "debout", "blinde", "repare", "mental", "bulles" } do
+    for _, field in { "echo", "dieu", "focus", "debout", "blinde", "repare", "mental", "bulles", "tireurs" } do
         if type(saved[field]) == "boolean" then
             config[field] = saved[field]
         end
@@ -429,7 +429,7 @@ local function removeEffect(handle)
 end
 
 local function startSmoke(smoke, hash, weapon, x, y, z)
-    if #shots >= MAX_EFFECTS then
+    if #shots >= 6 then
         return
     end
     local amount = config.fumee
@@ -645,6 +645,85 @@ local function underRoof()
     return (covered / 5) * math.clamp(1.2 - height / 45, 0.5, 1), height
 end
 
+local area = { reach = 150, wall = { 0, 0, 0, 0, 0, 0, 0, 0 }, step = 0, at = 0, till = -1, early = 0, late = 0, decay = 1,
+    hit = buffer.create(16), pos = buffer.create(16), normal = buffer.create(16), entity = buffer.create(16),
+    place = "dehors", placeAt = 0 }
+
+function area.ray(ped, px, py, pz)
+    area.step = area.step % 8 + 1
+    local angle = (area.step - 1) * math.pi / 4
+    local dx, dy = math.cos(angle), math.sin(angle)
+    local x, y, z = px + dx * 0.4, py + dy * 0.4, pz + 0.6
+    local shape = call("SHAPETEST::START_EXPENSIVE_SYNCHRONOUS_SHAPE_TEST_LOS_PROBE", "v3,v3,i32,h,i32->i32",
+        x, y, z, px + dx * area.reach, py + dy * area.reach, z, 1, ped, 4)
+    if not shape or shape == 0 then
+        area.failed = (area.failed or 0) + 1
+        return
+    end
+    local status = call("SHAPETEST::GET_SHAPE_TEST_RESULT", "i32,buf,buf,buf,buf,b->u32",
+        shape, area.hit, area.pos, area.normal, area.entity, false)
+    if status ~= 2 then
+        area.failed = (area.failed or 0) + 1
+        return
+    end
+    area.failed = 0
+    local distance = 0
+    if buffer.readu32(area.hit, 0) ~= 0 and math.abs(buffer.readf32(area.normal, 8)) < 0.75 then
+        local hx, hy, hz = buffer.readf32(area.pos, 0) - px, buffer.readf32(area.pos, 4) - py, buffer.readf32(area.pos, 8) - z
+        distance = math.clamp(math.sqrt(hx * hx + hy * hy + hz * hz), 0.5, area.reach)
+    end
+    area.wall[area.step] = distance
+end
+
+function area.judge()
+    local closed, hits, total, far = 0, 0, 0, 0
+    for _, distance in area.wall do
+        if distance > 0 then
+            closed += math.clamp(1 - distance / 60, 0, 1) / 8
+            far += math.clamp((distance - 15) / 25, 0, 1) * math.clamp(1.6 - distance / 95, 0, 1) / 8
+            hits += 1
+            total += math.min(distance, 60)
+        end
+    end
+    local mean = if hits > 0 then total / hits else 60
+    if area.place == "dedans" then
+        local large = math.clamp((mean - 4) / 12, 0, 1)
+        return 0.5 * large, 0.35 * large, 0.6 + 1.8 * large
+    elseif underRoof() > 0 then
+        return 0.8, 0.14 + 0.2 * closed, 1.6 + 1.2 * closed
+    end
+    return 1, 0.5 * closed ^ 1.8 + 0.11 * far, math.max(0.5 + 1.6 * closed * (0.6 + mean / 40), 1.5 * math.min(1, 3 * far))
+end
+
+function area.update(ped, px, py, pz)
+    if config.zone <= 0 or clock > area.till or (area.failed or 0) > 20 then
+        if area.on then
+            area.on = false
+            area.step = 0
+            vise.events.emit("kzt.sound.zone", { early = 0, late = 0, decay = 1 })
+        end
+        return
+    end
+    if clock >= area.placeAt then
+        area.placeAt, area.place = clock + 0.5, placeOf(ped)
+    end
+    local many = if area.on then (if clock >= area.at then 1 else 0) else 8
+    if many == 0 then
+        return
+    end
+    area.at = clock + 0.06
+    for _ = 1, many do
+        area.ray(ped, px, py, pz)
+    end
+    area.on = true
+    area.early, area.late, area.decay = area.judge()
+    local message = { early = area.early * config.zone, late = area.late * config.zone, decay = area.decay }
+    for i, distance in area.wall do
+        message["w" .. (i - 1)] = distance
+    end
+    vise.events.emit("kzt.sound.zone", message)
+end
+
 local MAX_VOICES = 32
 
 local function countVoices()
@@ -673,7 +752,7 @@ local function playVoice(name, x, y, z, options, npc)
     sound.id += 1
     sound.live[sound.id] = { npc = npc, stopAt = clock + 15 }
     vise.events.emit("kzt.sound.play", { id = sound.id, name = name, x = x, y = y, z = z,
-        volume = options.volume, near = options.near, far = options.far })
+        volume = options.volume, near = options.near, far = options.far, echo = options.echo })
     return sound.id
 end
 
@@ -705,13 +784,14 @@ local function playShot(ped, weapon, silenced, x, y, z, npc, busy, distance)
         * (if silenced then config.muet else 1) * (info.gain or 1) * (0.92 + math.random() * 0.16)
     volume = math.min(volume, 4)
     local options = { volume = volume, near = if not npc then 15 elseif silenced then 10 else reachOf(distance or 10),
-        far = if silenced then 80 elseif npc then FAR else 300 }
+        far = if silenced then 80 elseif npc then FAR else 300,
+        echo = (if silenced then 0.6 else 1) * (if npc then math.clamp(((distance or 20) / 20) ^ 0.25, 1, 2) else 1) }
     if not playVoice(path, x, y, z, options, npc == true) and sound.state == 1 then
         logOnce("failed " .. path, weapon.name .. ": sound refused, " .. path)
     end
     if cover > 0 and clock - roof.tail >= 0.2 and (countVoices()) < 28 then
         roof.tail = clock
-        options.volume = math.min(volume * cover * config.pont, 4)
+        options.volume, options.echo = math.min(volume * cover * config.pont, 4), 0
         local tail = string.format("pont_%s_%d", son, math.random(1, 2))
         if not playVoice(tail, x, y, z, options, npc == true) and sound.state == 1 then
             logOnce("failed " .. tail, weapon.name .. ": sound refused, " .. tail)
@@ -1041,8 +1121,7 @@ local function checkFighters(ped, px, py, pz)
     end
 end
 
-local BULLETS, BULLETS_MAX = 0x95871D8, 100
-local bullets = { base = nil, seen = {}, at = 0, known = -10 }
+local bullets = { list = 0x95871D8, most = 100, base = nil, seen = {}, at = 0, known = -10 }
 
 local function hasFired(other, entry)
     local signal = call("PED::IS_PED_SHOOTING", "h->b", other) == true
@@ -1076,18 +1155,22 @@ local function address(b, offset)
     return buffer.readu32(b, offset) + buffer.readu32(b, offset + 4) * 4294967296
 end
 
-local function newBullets()
+local function newBullets(skim)
     if bullets.base == nil then
         bullets.base = tonumber(call("VISE::_GAME_IMAGE_BASE", "->u64") or "") or false
     end
-    local list = bullets.base and vise.memory.read(bullets.base + BULLETS, BULLETS_MAX * 8 + 4)
-    local count = if list then math.clamp(buffer.readi32(list, BULLETS_MAX * 8), 0, BULLETS_MAX) else 0
-    local seen, fresh = {}, {}
+    local list = bullets.base and vise.memory.read(bullets.base + bullets.list, bullets.most * 8 + 4)
+    local count = if list then math.clamp(buffer.readi32(list, bullets.most * 8), 0, bullets.most) else 0
+    local seen, fresh, left = {}, {}, 1
     for i = 0, count - 1 do
         local at = address(list, i * 8)
-        if at > 65536 then
+        if at > 65536 and (skim or bullets.seen[at]) then
             seen[at] = true
-            local batch = if bullets.seen[at] then nil else vise.memory.read(at + 0x48, 0x1AC)
+        elseif at > 65536 and left > 0 then
+            seen[at] = true
+            left -= 1
+            bullets.next = clock + 0.15
+            local batch = vise.memory.read(at + 0x48, 0x1AC)
             local first = if batch and buffer.readi32(batch, 0x1A8) > 0 then address(batch, 0x128) else 0
             local path = if first > 65536 then vise.memory.read(first, 0x20) else nil
             if path then
@@ -1105,16 +1188,25 @@ local function newBullets()
 end
 
 local function checkBullets(ped, px, py, pz)
-    if call("MISC::IS_BULLET_IN_AREA", "v3,f32,b->b", px, py, pz, NPC_RANGE + 50, false) ~= true then
+    if clock - math.max(lastShot, bullets.known) < 0.6 then
+        bullets.skim = true
+        return
+    end
+    local near = call("MISC::IS_BULLET_IN_AREA", "v3,f32,b->b", px, py, pz, NPC_RANGE + 50, false) == true
+    lap("any bullet around")
+    if not near then
+        bullets.skim = false
         if next(bullets.seen) then
             bullets.seen = {}
         end
         return
     end
-    local fresh = newBullets()
-    if clock - math.max(lastShot, bullets.known) < 0.6 then
-        fresh = {}
+    if not bullets.skim and clock < (bullets.next or 0) then
+        return
     end
+    local fresh = newBullets(bullets.skim)
+    bullets.skim = false
+    lap("reading bullets")
     for _, bullet in fresh do
         local dx, dy, dz = bullet.x - px, bullet.y - py, bullet.z - pz
         local far = math.sqrt(dx * dx + dy * dy + dz * dz)
@@ -1127,6 +1219,109 @@ local function checkBullets(ped, px, py, pz)
             npcs[other].bullet = true
         elseif not mine and far < NPC_RANGE then
             askRoster()
+        end
+    end
+end
+
+local crowd = { mostLights = 4, lightRange = 60, mostSmokes = 3, smokeRange = 30, lights = {}, smokes = {}, frame = 0.04 }
+
+function crowd.muzzle(other, weapon, x, y, z)
+    local object = weaponObject(other)
+    if object then
+        if muzzleBones[weapon] == nil then
+            muzzleBones[weapon] = false
+            for _, name in MUZZLE_BONES do
+                local index = boneIndex(object, name)
+                if index >= 0 then
+                    muzzleBones[weapon] = index
+                    break
+                end
+            end
+        end
+        if muzzleBones[weapon] then
+            local mx, my, mz = bonePosition(object, muzzleBones[weapon], x, y, z)
+            if mx then
+                return mx, my, mz
+            end
+        end
+    end
+    local hand = boneIndex(other, "SKEL_R_Hand")
+    if hand >= 0 then
+        return bonePosition(other, hand, x, y, z)
+    end
+    return nil
+end
+
+function crowd.shot(other, entry, silenced, x, y, z, distance)
+    if distance < 300 then
+        area.till = math.max(area.till, clock + 6)
+    end
+    if not config.tireurs or silenced or distance > crowd.lightRange or crowd.frame > 0.08 then
+        return
+    end
+    local weapon = entry.weapon
+    local light = config.flash > 0
+    if light and #crowd.lights >= crowd.mostLights then
+        local far = 1
+        for i, one in crowd.lights do
+            if one.distance > crowd.lights[far].distance then
+                far = i
+            end
+        end
+        if crowd.lights[far].distance > distance then
+            table.remove(crowd.lights, far)
+        else
+            light = false
+        end
+    end
+    local smoke = config.fumee > 0 and distance < crowd.smokeRange and #crowd.smokes < crowd.mostSmokes and clock - (entry.smoke or -10) > 0.9
+        and crowd.frame < 0.06 and assetLoaded("core")
+    if not light and not smoke then
+        return
+    end
+    local cx, cy, cz = call("CAMERA::GET_GAMEPLAY_CAM_COORD", "->v3")
+    local fx, fy, fz = cameraForward()
+    if cx then
+        local dx, dy, dz = x - cx, y - cy, z - cz
+        if distance > 4 and dx * fx + dy * fy + dz * fz < 0.35 * math.sqrt(dx * dx + dy * dy + dz * dz) then
+            return
+        end
+    end
+    local mx, my, mz = crowd.muzzle(other, weapon, x, y, z)
+    if not mx then
+        return
+    end
+    if light then
+        table.insert(crowd.lights, { weapon = weapon, startAt = clock, distance = distance, x = mx, y = my, z = mz })
+    end
+    if smoke then
+        entry.smoke = clock
+        local handle = startEffect("core", "ent_amb_smoke_cig", mx, my, mz, 0.8 * weapon.taille * (0.6 + 0.4 * config.fumee))
+        if handle > 0 then
+            call("GRAPHICS::SET_PARTICLE_FX_LOOPED_COLOUR", "i32,f32,f32,f32->", handle, 0.8, 0.8, 0.8)
+            call("GRAPHICS::SET_PARTICLE_FX_LOOPED_ALPHA", "i32,f32->", handle, math.min(0.35 * config.fumee, 1))
+            table.insert(crowd.smokes, { handle = handle, stopAt = clock + 0.45 })
+        end
+    end
+end
+
+function crowd.update()
+    local style = STYLES[config.style]
+    for i = #crowd.lights, 1, -1 do
+        local one = crowd.lights[i]
+        local left = 1 - (clock - one.startAt) / style.flash
+        if left > 0 then
+            local color = style.couleur
+            drawLight(one.x, one.y, one.z, color[1], color[2], color[3], one.weapon.portee * style.portee,
+                one.weapon.force * left * style.force * config.flash * 0.8)
+        else
+            table.remove(crowd.lights, i)
+        end
+    end
+    for i = #crowd.smokes, 1, -1 do
+        if clock >= crowd.smokes[i].stopAt then
+            stopEffect(crowd.smokes[i].handle)
+            table.remove(crowd.smokes, i)
         end
     end
 end
@@ -1155,6 +1350,7 @@ local function updateNpcShots(ped, px, py, pz)
                     and call("WEAPON::_IS_PED_CURRENT_WEAPON_SILENCED", "h->b", other) == true
                 local dx, dy, dz = x - px, y - py, z - pz
                 local distance = math.sqrt(dx * dx + dy * dy + dz * dz)
+                crowd.shot(other, entry, silenced, x, y, z, distance)
                 local room, busy = roomForNpc(distance)
                 if room then
                     lap("room for a sound")
@@ -1170,7 +1366,7 @@ local function updateNpcShots(ped, px, py, pz)
 end
 
 local trip = nil
-local groundOut, normalOut, waterOut = buffer.create(16), buffer.create(16), buffer.create(16)
+local outs = { ground = buffer.create(16), normal = buffer.create(16), water = buffer.create(16) }
 
 local function aimStreaming(x, y, z)
     call("STREAMING::SET_FOCUS_POS_AND_VEL", "v3,v3->", x, y, z, 0, 0, 0)
@@ -1220,16 +1416,16 @@ local function startTrip()
 end
 
 local function landingHeight(x, y, lift)
-    if call("MISC::GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD", "v3,buf,buf->b", x, y, 1000, groundOut, normalOut) ~= true then
+    if call("MISC::GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD", "v3,buf,buf->b", x, y, 1000, outs.ground, outs.normal) ~= true then
         return nil
     end
-    local ground = buffer.readf32(groundOut, 0)
+    local ground = buffer.readf32(outs.ground, 0)
     if ground ~= ground or ground < -150 or ground > 1000 then
         return nil
     end
     for _, from in { ground + 3, math.max(ground, 0) + 40 } do
-        if call("WATER::GET_WATER_HEIGHT_NO_WAVES", "v3,buf->b", x, y, from, waterOut) == true then
-            local water = buffer.readf32(waterOut, 0)
+        if call("WATER::GET_WATER_HEIGHT_NO_WAVES", "v3,buf->b", x, y, from, outs.water) == true then
+            local water = buffer.readf32(outs.water, 0)
             if water > ground + 0.3 and water < ground + 80 and water > -20 and water < 300 then
                 return water + 0.5
             end
@@ -1295,74 +1491,74 @@ end
 
 local ARSENAL = {
     { name = "Pistols", guns = {
-        { 0x63701876, "Duke 1922", "pistol_service", 120 },
-        { 0x29EB8AE0, "Fairview Kalinga .50", "pistol_fiftycal", 120 },
-        { 0xB46F4EFE, "Girardi ES18", "pistol_military", 150 },
-        { 0x362C337E, "Girardi ES9", "pistol_military", 120 },
-        { 0x5875B5DC, "Klose K17", "pistol_polymer", 120 },
-        { 0x58A6DAA2, "Klose K17 MCD", "pistol_polymer", 150 },
-        { 0x9FCAD864, "Schlamm DRX", "pistol_tactical", 120 },
-        { 0xA0F6D6A7, "Scorpio Nipper .38", "pistol_civilian", 120 },
+        { 0x362C337E, "Beretta 92FS", "pistol_military", 120 },
+        { 0xB46F4EFE, "Beretta 93R", "pistol_military", 150 },
+        { 0xA0F6D6A7, "Bersa Thunder 380", "pistol_civilian", 120 },
+        { 0x63701876, "Colt M1911A1", "pistol_service", 120 },
+        { 0x29EB8AE0, "Desert Eagle .50", "pistol_fiftycal", 120 },
+        { 0x5875B5DC, "Glock 17", "pistol_polymer", 120 },
+        { 0x58A6DAA2, "Glock 17 Switch", "pistol_polymer", 150 },
+        { 0x9FCAD864, "Smith & Wesson M&P9", "pistol_tactical", 120 },
     } },
     { name = "Revolvers", guns = {
-        { 0x63900E61, "Duke Mustang .357", "revolver_magnum", 90 },
-        { 0xB0942FB7, "Hawk & Little .38", "revolver_civilian", 90 },
-        { 0x796A1F2A, "Hawk & Little Morgan", "revolver_long", 90 },
-        { 0xA96D4140, "Scorpio Akulus", "revolver_heavy", 90 },
-        { 0x40C2BFB8, "Wortham WCR1", "revolver_compact", 90 },
+        { 0x63900E61, "Colt Python", "revolver_magnum", 90 },
+        { 0xB0942FB7, "S&W Model 10", "revolver_civilian", 90 },
+        { 0x796A1F2A, "S&W Model 29", "revolver_long", 90 },
+        { 0x40C2BFB8, "S&W Model 642", "revolver_compact", 90 },
+        { 0xA96D4140, "Taurus Raging Hunter", "revolver_heavy", 90 },
     } },
     { name = "SMGs", guns = {
-        { 0x78F78BAD, "AdB PD-90", "smg_assault", 250 },
-        { 0x5EA6E528, "BZI Vatra", "smg_heavy", 250 },
-        { 0x3B209582, "Deever Tech DSG", "smg_tactical", 250 },
-        { 0x42A2194A, "Schlamm DW-9", "smg_combatpdw", 250 },
-        { 0x9B877501, "Vom Feuer VF5", "smg_compact", 250 },
-        { 0xEDDA1BF8, "Vom Feuer VF5C", "smg_compact", 250 },
-        { 0x241C85A2, "Wortham W-10", "smg_micro", 250 },
-        { 0x817F229B, "Zhang Wu Type 9", "smg_machine", 250 },
+        { 0x42A2194A, "B&T APC9K", "smg_combatpdw", 250 },
+        { 0x3B209582, "B&T MP9", "smg_tactical", 250 },
+        { 0x78F78BAD, "FN P90", "smg_assault", 250 },
+        { 0x9B877501, "H&K MP5A3", "smg_compact", 250 },
+        { 0xEDDA1BF8, "H&K MP5K", "smg_compact", 250 },
+        { 0x5EA6E528, "IMI Uzi", "smg_heavy", 250 },
+        { 0x241C85A2, "Ingram MAC-10", "smg_micro", 250 },
+        { 0x817F229B, "Intratec TEC-9", "smg_machine", 250 },
     } },
     { name = "Shotguns", guns = {
-        { 0x73C0E6BD, "Fortune & Son Gorse 425", "shotgun_pumpaction", 80 },
-        { 0xF238661C, "Fortune & Son Moreland 850", "shotgun_pumpaction", 80 },
-        { 0x2E40179C, "Girardi AZ1200", "shotgun_semiauto", 80 },
-        { 0xA4C51AAE, "Girardi Super400", "shotgun_combat", 80 },
-        { 0x218CBD7D, "Girardi Verro", "shotgun_semiauto", 80 },
-        { 0x8A47693C, "Goodwin Comshot 12", "shotgun_assault", 80 },
-        { 0x62315124, "Kozlov KVGA-12", "shotgun_auto", 80 },
-        { 0x6EE185AC, "Mason & Keen Longshot", "shotgun_double", 80 },
-        { 0xDD26FA33, "Mason & Keen Shortstraw", "shotgun_double", 80 },
-        { 0x3A7F4DE1, "Shrewsbury Drifter", "shotgun_sbs", 80 },
-        { 0xF6A49C8C, "Shrewsbury Hobo", "shotgun_sbs", 80 },
+        { 0xA4C51AAE, "Benelli M4", "shotgun_combat", 80 },
+        { 0x218CBD7D, "Beretta A391 Short", "shotgun_semiauto", 80 },
+        { 0x2E40179C, "Beretta A391 Xtrema2", "shotgun_semiauto", 80 },
+        { 0x6EE185AC, "Beretta DT11", "shotgun_double", 80 },
+        { 0xDD26FA33, "Beretta DT11 Sawed-Off", "shotgun_double", 80 },
+        { 0x8A47693C, "Franchi SPAS-12", "shotgun_assault", 80 },
+        { 0xF238661C, "Remington 870", "shotgun_pumpaction", 80 },
+        { 0x73C0E6BD, "Remington 870 TAC-14", "shotgun_pumpaction", 80 },
+        { 0x62315124, "Saiga-12K", "shotgun_auto", 80 },
+        { 0x3A7F4DE1, "Stevens 311", "shotgun_sbs", 80 },
+        { 0xF6A49C8C, "Stevens 311 Sawed-Off", "shotgun_sbs", 80 },
     } },
     { name = "Rifles", guns = {
-        { 0xD20C3144, "AdB FRA", "autorifle_battle", 240 },
-        { 0x298D4E30, "Duke 556", "autorifle_carbine", 240 },
-        { 0x1CDD313E, "Hillinger Heathen", "autorifle_bullpup", 240 },
-        { 0x01B42DD9, "Kozlov Hind", "autorifle_assault", 240 },
-        { 0x5DD5E66D, "Kozlov KZ-59", "autorifle_assault", 240 },
-        { 0xB371B958, "Vom Feuer VF-G1", "autorifle_special", 240 },
-        { 0xE685E32F, "Hawk & Little Mediator", "tacrifle_carbine", 180 },
-        { 0xACBF3E81, "Hillinger M306", "tacrifle_marksman", 180 },
-        { 0xCF339C0D, "Hillinger M306 TMR", "tacrifle_marksman", 180 },
-        { 0x77080F3E, "Wortham W-14", "tacrifle_hunting", 180 },
-        { 0x5694B416, "Wortham W-22", "tacrifle_sporting", 180 },
+        { 0x5DD5E66D, "AKM", "autorifle_assault", 240 },
+        { 0x298D4E30, "Colt M4A1", "autorifle_carbine", 240 },
+        { 0xD20C3144, "FN FAL", "autorifle_battle", 240 },
+        { 0xB371B958, "H&K HK433", "autorifle_special", 240 },
+        { 0x01B42DD9, "Micro Draco", "autorifle_assault", 240 },
+        { 0xCF339C0D, "Mk 14 EBR", "tacrifle_marksman", 180 },
+        { 0x5694B416, "Ruger 10/22", "tacrifle_sporting", 180 },
+        { 0x77080F3E, "Ruger Mini-14", "tacrifle_hunting", 180 },
+        { 0xE685E32F, "Ruger PC Carbine", "tacrifle_carbine", 180 },
+        { 0x1CDD313E, "Springfield Hellion", "autorifle_bullpup", 240 },
+        { 0xACBF3E81, "Springfield M1A", "tacrifle_marksman", 180 },
     } },
     { name = "Snipers", guns = {
-        { 0xF6F083A9, "Fairview FF-50", "sniper_heavy", 60 },
-        { 0x2F824957, "Fairview FF-SR", "sniper_service", 60 },
-        { 0x13A8DC79, "Fortune & Son Laird 350", "sniper_country", 60 },
-        { 0x3DB03763, "Shrewsbury SM-69", "sniper_hunter", 60 },
-        { 0xC4E9D4ED, "Shrewsbury SMS-01", "sniper_hunter", 60 },
+        { 0xF6F083A9, "GM6 Lynx", "sniper_heavy", 60 },
+        { 0x13A8DC79, "Remington 700", "sniper_country", 60 },
+        { 0xC4E9D4ED, "Remington 700 AICS", "sniper_hunter", 60 },
+        { 0x3DB03763, "Remington 700 PSS", "sniper_hunter", 60 },
+        { 0x2F824957, "Remington MSR", "sniper_service", 60 },
     } },
     { name = "Heavy", guns = {
-        { 0xD1882243, "AdB M350 Combat MG", "heavy_combatmg", 300 },
-        { 0xF2FB85F4, "Goodwin LMG 6", "heavy_gpmg", 300 },
         { 0x9C7767FE, "Arras Bullhead", "launched_speargun", 20 },
-        { 0x7115D13A, "Deever Tech GLR40", "launched_grenade", 20 },
-        { 0x1FEF3CBD, "Hauners H-AT RPG", "launched_rpg", 20 },
-        { 0x9A605B86, "Hillinger Boomer", "launched_compactgl", 20 },
         { 0xCECD88AB, "Arras Flasher", "special_flaregun", 25 },
-        { 0x5DDF8E20, "Hauners H-AT (Homing)", "launched_rpg", 20 },
+        { 0xD1882243, "FN M249", "heavy_combatmg", 300 },
+        { 0xF2FB85F4, "M60E6", "heavy_gpmg", 300 },
+        { 0x1FEF3CBD, "M72 LAW", "launched_rpg", 20 },
+        { 0x5DDF8E20, "M72 LAW (Homing)", "launched_rpg", 20 },
+        { 0x9A605B86, "M79", "launched_compactgl", 20 },
+        { 0x7115D13A, "Milkor MGL", "launched_grenade", 20 },
     } },
 }
 for _, family in ARSENAL do
@@ -1920,6 +2116,196 @@ local SUPPRESSORS = {
     [0x3DB03763] = { 0x5CAB5062 },
     [0xC4E9D4ED] = { 0x5CAB5062 },
 }
+
+local names = { queue = {}, index = 1, later = {}, shown = {}, count = 0, pass = 0, at = 0 }
+do
+    local GUNS = {
+        { 0x63701876, 0x79ED8F18, "Colt M1911A1", "M1911A1", { "Duke 1922" }, {} },
+        { 0x29EB8AE0, 0x83E01A9B, "Desert Eagle .50", "Desert Eagle .50", { "Fairview Kalinga .50", "Kalinga .50" },
+            { 0x51D3A2E9, 0xA76F4BB5, 0x64572C77, 0x6FBD50AA, 0x9D09B5D0, 0xC89EE748 } },
+        { 0xB46F4EFE, 0xBA57F42A, "Beretta 93R", "93R", { "Girardi ES18", "ES18" },
+            { 0xAB657CD9, 0x0140D0B2 } },
+        { 0x362C337E, 0x7A06F871, "Beretta 92FS", "92FS", { "Girardi ES9", "ES9" },
+            { 0x026F10C5, 0xBFEEA3B8, 0x599A84FE, 0x74EB445D, 0xF823D5F4, 0xEE0F036A } },
+        { 0x58A6DAA2, 0xA3A53E1C, "Glock 17 Switch", "Glock 17 Switch", { "Klose K17 MCD", "K17 MCD" },
+            { 0x0EB9AEDE, 0x8DE7172D, 0x9E7557A0, 0x74778C93 } },
+        { 0x5875B5DC, 0x857A5CD9, "Glock 17", "Glock 17", { "Klose K17", "K17" },
+            { 0x4E1CCD51, 0x5CFCC989, 0x520E3438, 0xE0282DE9, 0x64C5A615, 0xDD5ED790, 0x818F19BC, 0xA77FB324, 0x97E22C2F, 0x8F13D93B, 0xC8DB537A, 0x4EAE3139 } },
+        { 0x9FCAD864, 0x61608186, "Smith & Wesson M&P9", "M&P9", { "Schlamm DRX", "DRX" },
+            { 0x20F85842, 0x34604045, 0xFA45F3CF, 0x16816ADD } },
+        { 0xA0F6D6A7, 0xBD7738E4, "Bersa Thunder 380", "Thunder 380", { "Scorpio Nipper .38", "Nipper .38" },
+            { 0x3A6BBCFC, 0x7717A659, 0x4B76ED28, 0xDF31255C, 0xB1AC303B, 0x58E6BD92, 0xE467D276, 0x7447B7D5, 0xF71DD6DE, 0x54E47A53 } },
+        { 0x63900E61, 0x98FD64C0, "Colt Python", "Python", { "Duke Mustang .357", "Mustang .357" }, {} },
+        { 0xB0942FB7, 0x29A36C83, "S&W Model 10", "Model 10", { "Hawk & Little .38", "H&L .38" }, {} },
+        { 0x796A1F2A, 0x57F8C9B6, "S&W Model 29", "Model 29", { "Hawk & Little Morgan", "H&L Morgan", "Morgan" }, {} },
+        { 0xA96D4140, 0x0905EDB5, "Taurus Raging Hunter", "Raging Hunter", { "Scorpio Akulus", "Akulus" },
+            { 0x4B9FC780, 0xA97C49F0, 0xCFE4614A, 0xBAFF9B66 } },
+        { 0x40C2BFB8, 0xF30B0622, "S&W Model 642", "Model 642", { "Wortham WCR1", "WCR1" },
+            { 0x3761EB13, 0x7CE863FF } },
+        { 0x78F78BAD, 0xE8200B5D, "FN P90", "P90", { "AdB PD-90", "PD-90" }, {} },
+        { 0x5EA6E528, 0x24784CF6, "IMI Uzi", "Uzi", { "BZI Vatra", "Vatra" },
+            { 0x0A9F3C6B, 0xB58E2471, 0x2734929A, 0x6824017A, 0x7AC01354, 0xCEC338F8, 0xC40F3EC4, 0x0F93457C } },
+        { 0x3B209582, 0xF8633A63, "B&T MP9", "MP9", { "Deever Tech DSG", "DSG" },
+            { 0x0BFAB262, 0x58BF7931, 0x21C5830F, 0xC3C4FD47 } },
+        { 0x42A2194A, 0x457BFA09, "B&T APC9K", "APC9K", { "Schlamm DW-9", "DW-9" },
+            { 0x53371ED1, 0x3AC06A8C, 0x879291FC, 0x06576CC9 } },
+        { 0xEDDA1BF8, 0x7074FFEF, "H&K MP5K", "MP5K", { "Vom Feuer VF5C", "VF5C" },
+            { 0xE2E00556, 0x8A9149C2 } },
+        { 0x9B877501, 0x4BEF5D10, "H&K MP5A3", "MP5A3", { "Vom Feuer VF5", "VF5" },
+            { 0x6856D78E, 0xDD07FFE8, 0x9DA186B7, 0xDF8802B7, 0xE0FB4976, 0xB58A25DF } },
+        { 0x241C85A2, 0x243A8090, "Ingram MAC-10", "MAC-10", { "Wortham W-10", "W-10" },
+            { 0x38065D83, 0x7ACD9424, 0x555E2464, 0xC4ED1317, 0x71500633, 0x07FE4103, 0x71CE2F14, 0x740B03B6, 0x7334A196, 0xCF165E5D, 0x9B775A81, 0xE45D49B8 } },
+        { 0x817F229B, 0x7DA48F3F, "Intratec TEC-9", "TEC-9", { "Zhang Wu Type 9", "Type 9" },
+            { 0x4C727943, 0x47CC8615, 0xF7D3F9B2, 0x285C3ACB, 0xFFB3151D, 0x686BAC50 } },
+        { 0x73C0E6BD, 0x57B99612, "Remington 870 TAC-14", "870 TAC-14", { "Fortune & Son Gorse 425", "Gorse 425" },
+            { 0x1EAC0CE3, 0x72CEBE1D, 0x6DBBEA37, 0x2A85801C, 0xF1652289, 0x6D470AD9 } },
+        { 0xF238661C, 0x0CFB4649, "Remington 870", "Remington 870", { "Fortune & Son Moreland 850", "Moreland 850" },
+            { 0xA0BB0FA6, 0xCA11ED5A, 0xA9D4522F, 0x8ACB903E, 0xFC3C459D, 0xD48FDF60 } },
+        { 0x2E40179C, 0xDA8C5BF2, "Beretta A391 Xtrema2", "A391 Xtrema2", { "Girardi AZ1200", "AZ1200" },
+            { 0xFE7650AC, 0x0EC4790A } },
+        { 0xA4C51AAE, 0x90617EE6, "Benelli M4", "Benelli M4", { "Girardi Super400", "Super400" },
+            { 0x0D6F81AE, 0x66EB7FCA, 0x4024A027, 0x9003BB49 } },
+        { 0x218CBD7D, 0x1E83BCDB, "Beretta A391 Short", "A391 Short", { "Girardi Verro", "Verro" },
+            { 0x92AC39DC, 0x4323321A } },
+        { 0x8A47693C, 0x820C695B, "Franchi SPAS-12", "SPAS-12", { "Goodwin Comshot 12", "Comshot 12" },
+            { 0xA634A68B, 0xD97F174F, 0xEC552A26, 0x69626461 } },
+        { 0x62315124, 0xA4C79BDE, "Saiga-12K", "Saiga-12K", { "Kozlov KVGA-12", "KVGA-12" },
+            { 0x79E5735B, 0x815A120D } },
+        { 0x6EE185AC, 0x731A673B, "Beretta DT11", "DT11", { "Mason & Keen Longshot", "MK Longshot", "Longshot" },
+            { 0xD93F5080, 0x2221D4FF } },
+        { 0xDD26FA33, 0xAFA633BB, "Beretta DT11 Sawed-Off", "Sawed-Off DT11", { "Mason & Keen Shortstraw", "MK Shortstraw", "Shortstraw" },
+            { 0xE6E3A4E2, 0x32E656B6 } },
+        { 0x3A7F4DE1, 0xCF54BB17, "Stevens 311", "Stevens 311", { "Shrewsbury Drifter", "Drifter" },
+            { 0x11A1B24A, 0x9437603B, 0x80CDCB78, 0xEFBB93B2 } },
+        { 0xF6A49C8C, 0x07CF1F5A, "Stevens 311 Sawed-Off", "Sawed-Off 311", { "Shrewsbury Hobo", "Hobo" },
+            { 0x8BE3AA44, 0xB3F04CC9, 0xD7979F08, 0x24E31DA7 } },
+        { 0xD20C3144, 0xF6850EB5, "FN FAL", "FAL", { "AdB FRA", "FRA" },
+            { 0xE2D331AF, 0xF58E7677 } },
+        { 0x298D4E30, 0x54BE4720, "Colt M4A1", "M4A1", { "Duke 556" }, {} },
+        { 0x1CDD313E, 0xEF095C0C, "Springfield Hellion", "Hellion", { "Hillinger Heathen", "Heathen" },
+            { 0x1CDB2CBB, 0xAEA97691, 0x4CD636AC, 0x829972CE } },
+        { 0x01B42DD9, 0xFE23E55B, "Micro Draco", "Micro Draco", { "Kozlov Hind", "Hind" },
+            { 0xDAE3171D, 0x793DC87A } },
+        { 0x5DD5E66D, 0xE1697765, "AKM", "AKM", { "Kozlov KZ-59", "KZ-59" },
+            { 0x2C65966E, 0x8CB45D10, 0x619A96E0, 0x83499BA9, 0x6FF3DB61, 0x0590676E, 0xC487DB86, 0xBF44A364, 0xE4E24E72, 0xFF110BD9, 0xEC0BDC6A, 0x3AB8FF26 } },
+        { 0xB371B958, 0xAC7C117B, "H&K HK433", "HK433", { "Vom Feuer VF-G1", "VF-G1" },
+            { 0x9F65ABB0, 0xBF3D0DA2 } },
+        { 0xE685E32F, 0xFA94B2A7, "Ruger PC Carbine", "PC Carbine", { "Hawk & Little Mediator", "H&L Mediator", "Mediator" },
+            { 0x0616263A, 0xA582EDA9 } },
+        { 0xCF339C0D, 0x260E29A8, "Mk 14 EBR", "Mk 14 EBR", { "Hillinger M306 TMR", "M306 TMR" },
+            { 0xD6856F41, 0xDE9499F8 } },
+        { 0xACBF3E81, 0xFE4F1686, "Springfield M1A", "M1A", { "Hillinger M306", "M306" }, {} },
+        { 0x77080F3E, 0x7537DA1A, "Ruger Mini-14", "Mini-14", { "Wortham W-14", "W-14" },
+            { 0x5E50E4E2, 0xE081080E, 0x6980D289, 0xFBBCA3E5 } },
+        { 0x5694B416, 0x2B9F448B, "Ruger 10/22", "10/22", { "Wortham W-22", "W-22" },
+            { 0x0CB1AC53, 0x504CCB81, 0xDBCADD80, 0x0B9536FA } },
+        { 0xF6F083A9, 0x9A4E3D8B, "GM6 Lynx", "GM6 Lynx", { "Fairview FF-50", "FF-50" },
+            { 0x811509A3, 0xDE566AD2 } },
+        { 0x2F824957, 0xE41ED6A6, "Remington MSR", "MSR", { "Fairview FF-SR", "FF-SR" },
+            { 0xE96513DC, 0x5C70B2F2 } },
+        { 0x13A8DC79, 0x55230E04, "Remington 700", "Remington 700", { "Fortune & Son Laird 350", "Laird 350" },
+            { 0x0369E5C7, 0x997D72BE, 0x50B817D4, 0x67B83350, 0x639CA278, 0x82536A08, 0x9D587F85, 0x9F363622, 0xB042CA80, 0x760FEC57 } },
+        { 0x3DB03763, 0x062A5E7F, "Remington 700 PSS", "700 PSS", { "Shrewsbury SM-69", "SM-69" },
+            { 0x1D0118BB, 0xCCA0A486, 0x73196453, 0x94411D8A, 0xD1F59B29, 0x8EB1F711, 0xF2ABAE5D, 0xB3C86F7F } },
+        { 0xC4E9D4ED, 0x7B06C824, "Remington 700 AICS", "700 AICS", { "Shrewsbury SMS-01", "SMS-01" },
+            { 0x9BA43839, 0x3405BD31, 0xF80BFC1E, 0xB19A9114 } },
+        { 0xD1882243, 0xA1A410AF, "FN M249", "M249", { "AdB M350", "M350" }, {} },
+        { 0xF2FB85F4, 0x331E81BD, "M60E6", "M60E6", { "Goodwin LMG 6", "LMG 6" },
+            { 0x0DCC553C, 0x00000000, 0x9C1BF672, 0x00000000 } },
+        { 0x7115D13A, 0xBC1A27DB, "Milkor MGL", "Milkor MGL", { "Deever Tech GLR40", "GLR40" }, {} },
+        { 0x1FEF3CBD, 0x86F4CC1D, "M72 LAW", "M72 LAW", { "Hauners H-AT", "H-AT" }, {} },
+        { 0x9A605B86, 0x901E5FDC, "M79", "M79", { "Hillinger Boomer", "Boomer" }, {} },
+    }
+    local list, out = {}, buffer.create(512)
+    for _, gun in GUNS do
+        table.insert(list, { label = gun[1], real = gun[3], find = gun[5], whole = true })
+        table.insert(list, { label = gun[2], real = gun[3], find = gun[5] })
+    end
+    for _, gun in GUNS do
+        for i = 1, #gun[6], 2 do
+            local special = gun[6][i]
+            table.insert(list, { label = special, real = gun[4], find = gun[5] })
+            if gun[6][i + 1] ~= 0 then
+                table.insert(list, { label = gun[6][i + 1], real = gun[4], find = gun[5] })
+            end
+        end
+    end
+
+    local function show(entry)
+        local length = vise.native.call("VISE::_GET_TEXT_LABEL", "u32,buf,i32->i32", entry.label, out, 512) or 0
+        if length <= 0 then
+            return false
+        end
+        local words = buffer.readstring(out, 0, length)
+        local new = if entry.whole then entry.real else nil
+        for _, old in entry.find do
+            local from, to = string.find(words, old, 1, true)
+            if from then
+                new = string.sub(words, 1, from - 1) .. entry.real .. string.sub(words, to + 1)
+                break
+            end
+        end
+        if not new then
+            return true
+        end
+        local text = buffer.create(#new + 1)
+        buffer.writestring(text, 0, new)
+        if vise.native.call("VISE::_SET_TEXT_LABEL", "u32,buf->b", entry.label, text) ~= true then
+            return false
+        end
+        names.count += if names.shown[entry.label] then 0 else 1
+        names.shown[entry.label] = true
+        return true
+    end
+
+    function names.hide()
+        for label in names.shown do
+            vise.native.call("VISE::_CLEAR_TEXT_LABEL", "u32->b", label)
+        end
+        names.shown, names.count = {}, 0
+    end
+
+    vise.on_tick(function()
+        if names.bad then
+            return
+        end
+        local ok, why = pcall(function()
+            if names.on ~= enabled then
+                names.on = enabled
+                names.queue, names.index, names.later, names.pass, names.at = if enabled then list else {}, 1, {}, 0, 0
+                if not enabled then
+                    names.hide()
+                end
+            end
+            if clock < names.at then
+                return
+            end
+            for _ = 1, 30 do
+                local entry = names.queue[names.index]
+                if not entry then
+                    break
+                end
+                names.index += 1
+                if not show(entry) then
+                    table.insert(names.later, entry)
+                end
+            end
+            if names.index > #names.queue and #names.queue > 0 then
+                names.pass += 1
+                if names.pass == 1 or #names.later == 0 then
+                    vise.log(string.format("%s real weapon names: %d shown, %d not ready", TAG, names.count, #names.later))
+                end
+                names.queue = if names.pass < 20 then names.later else {}
+                names.later, names.index, names.at = {}, 1, clock + math.min(5 * names.pass, 60)
+            end
+        end)
+        if not ok then
+            names.bad = true
+            vise.log(TAG .. " real weapon names need a newer VISE: " .. tostring(why))
+        end
+    end)
+end
+
 local suppressor = { wanted = {}, target = false, till = 0, held = nil, since = 0, tries = 0, checkAt = nil }
 
 local function isSilenced(ped)
@@ -2430,6 +2816,7 @@ if UI then
             end },
             toggle("Indoor echo", "echo"),
             slider("Bridge echo", "pont"),
+            slider("Area echo", "zone"),
         } },
         { name = "Effects", rows = {
             { kind = "choice", label = "Style", options = styleNames, get = function()
@@ -2437,6 +2824,7 @@ if UI then
             end, set = setStyle },
             slider("Flash intensity", "flash"),
             slider("Smoke amount", "fumee"),
+            toggle("NPC flash and smoke", "tireurs"),
             toggle("Pop-up messages", "bulles"),
         } },
         { name = "Weapons", rows = {
@@ -3010,7 +3398,7 @@ if UI then
             local fade = between(age / 0.35) * (1 - between((age - GLIDE - 0.05) / 0.58))
             local scale = 1 - 0.2 * glide
             local signSize, size = 46 * scale, 40 * scale
-            local name, enjoy = "Realistic Weapons 0.9.1.", "Enjoy"
+            local name, enjoy = "Realistic Weapons 0.9.2.", "Enjoy"
             local sign = 0
             for _, letter in { "K", "Z", "T" } do
                 sign += Draw.measure(letter, signSize, "bold") + 1
@@ -3262,6 +3650,7 @@ end
 
 local function everyFrame(dt)
     clock += dt
+    crowd.frame += (dt - crowd.frame) * 0.05
 
     local ped = call("PLAYER::PLAYER_PED_ID", "->h")
     if not ped or not vise.native.handle_valid(ped) then
@@ -3286,6 +3675,7 @@ local function everyFrame(dt)
     if ticks % 20 == 0 then
         local held = WEAPONS[call("WEAPON::GET_SELECTED_PED_WEAPON", "h->u32", ped) or 0]
         if held then
+            area.till = clock + 6
             local place = placeOf(ped)
             local covered = place == "dehors" and underRoof() > 0
             if covered then
@@ -3312,6 +3702,8 @@ local function everyFrame(dt)
         watchRoof(px, py, pz)
         lap("looking for a roof")
     end
+    area.update(ped, px, py, pz)
+    lap("looking for walls")
 
     if marker then
         if clock < marker.stopAt then
@@ -3349,8 +3741,10 @@ local function everyFrame(dt)
     lap("police")
     if not paused("pnj") then
         updateNpcShots(ped, px, py, pz)
+        lap("who fired")
+        crowd.update()
     end
-    lap("bullets")
+    lap("lights of other characters")
     if trip then
         updateTrip(ped)
     end
@@ -3390,8 +3784,14 @@ vise.on_unload(function(reason)
     for _, shot in shots do
         removeEffect(shot.handle)
     end
+    for _, smoke in crowd.smokes do
+        removeEffect(smoke.handle)
+    end
     if night then
         call("CLOCK::PAUSE_CLOCK", "b->", false)
+    end
+    if not names.bad then
+        pcall(names.hide)
     end
     if powers.car and vise.native.handle_valid(powers.car) then
         protectCar(powers.car, false)
@@ -3411,5 +3811,5 @@ vise.on_unload(function(reason)
     end
 end)
 
-vise.log(TAG .. " loaded: KZT Realistic Weapons " .. VERSION .. ", v82, VISE "
+vise.log(TAG .. " loaded: KZT Realistic Weapons " .. VERSION .. ", v89, VISE "
     .. (if vise.version then tostring(vise.version().version) else "?") .. " (menu: " .. keyName(config.touches.menu) .. ")")

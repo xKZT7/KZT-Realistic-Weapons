@@ -1,4 +1,4 @@
-/* KZT Realistic Weapons, module 2.2.0: mouse and cursor of the menu.
+/* KZT Realistic Weapons, module 2.3.0: mouse and cursor of the menu.
  * The sound part is not published, because of the licence of the sounds. Without KZT_WITH_SOUND,
  * kzt_mouse.c and kzt_bag.c compile on their own. */
 #define WIN32_LEAN_AND_MEAN
@@ -998,7 +998,7 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1 *host, vise_plugin_info_v1 *info)
     info->abi_major = VISE_ABI_MAJOR;
     info->abi_minor = NEEDED_MINOR;
     info->name = text("KZT module");
-    info->version = text("2.2.0");
+    info->version = text("2.3.0");
     info->author = text("KZT");
 
     if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_PIN | GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,

@@ -3,6 +3,19 @@
 All notable changes to KZT Realistic Weapons, newest version first.
 Every version can be downloaded from the [releases](../../releases) page.
 
+## [0.9.2 Beta] - 2027-01-02
+
+### Added
+- **Real weapon names** everywhere in the game: weapon wheel, shops, inventory. "Klose K17" becomes "Glock 17", "Duke 556" becomes "Colt M4A1"... F12 gives the original names back.
+- **Area echo.** The mod measures the walls around you, and gunshots bounce off them: dry in the open, fuller in a street, a car park or next to a building. Slider in the Sound tab.
+- **Muzzle flash and smoke for other characters** when they shoot near you. Switch in the Effects tab. No measurable effect on the frame rate in our tests.
+
+### Fixed
+- Short freezes of 10 to 20 ms during gunfights, caused by the mod reading every bullet in the air.
+
+### Changed
+- The module that plays the sounds is now version 2.3.0. Close the game before you update.
+
 ## [0.9.1 Beta] - 2027-01-01
 
 ### Fixed
@@ -27,5 +40,6 @@ First public version.
 - Tested in game with Vodka and Vodka Continued. Reports for the other launchers are welcome.
 - With "Never wanted", the search area can take a moment to disappear.
 
+[0.9.2 Beta]: ../../releases/tag/v0.9.2-beta
 [0.9.1 Beta]: ../../releases/tag/v0.9.1-beta
 [0.9 Beta]: ../../releases/tag/v0.9-beta

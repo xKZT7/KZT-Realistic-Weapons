@@ -12,7 +12,9 @@ Take the file `KZT_Realistic_Weapons_….zip`. Do not take "Source code": GitHub
 
 - **New gunshot sounds for every firearm**, made from real recordings, with separate versions outdoors, indoors and under bridges.
 - **New suppressed sounds.**
-- **Realistic muzzle flash and smoke**, in two styles: Subtle and Cinematic.
+- **Area echo:** gunshots bounce off the walls around you. Dry in the open, fuller in a street, a car park or next to a building.
+- **Realistic muzzle flash and smoke**, in two styles: Subtle and Cinematic. Other characters have them too when they shoot near you.
+- **Real weapon names** everywhere in the game: "Klose K17" becomes "Glock 17", "Duke 556" becomes "Colt M4A1"...
 - **An in-game menu (F1)**, with mouse and controller support: volumes, effects, weapons, keys and extras.
 - **Extras:** god mode, unlimited focus, unlimited ammo, no ragdoll, vehicle god mode, instant repair, never wanted, teleport to the map marker, and more.
 
