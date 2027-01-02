@@ -127,6 +127,8 @@ Still stuck? Join **https://fluxer.gg/3hHRFekd** with your `vise.log` file, the 
 
 The `source` folder holds the script of the mod and the code of its module. The mod itself is only in the [releases](../../releases). The sound part of the module is not published, because of the licence of the sounds.
 
+The code in `source` is open source, under the [MIT license](LICENSE): you can use it, change it and share it, as long as you keep the license text with it. This license does not cover the sounds or the files of the releases.
+
 ## Credits and conditions
 
 - Mod: KZT.
