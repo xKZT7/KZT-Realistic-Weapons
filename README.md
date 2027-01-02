@@ -24,6 +24,16 @@ Take the file `KZT_Realistic_Weapons_….zip`. Do not take "Source code": GitHub
 
 No original game file is changed. Remove the mod and everything is back to normal.
 
+## The menu
+
+| Sound | Effects |
+|:---:|:---:|
+| <img src="media/menu_sound.png" alt="Sound tab: shot, NPC and suppressor volumes, volume of each weapon type, indoor, bridge and area echo" width="400"> | <img src="media/menu_effects.png" alt="Effects tab: style, flash intensity, smoke amount, NPC flash and smoke, pop-up messages" width="400"> |
+| **Weapons** | **Extras** |
+| <img src="media/menu_weapons.png" alt="Weapons tab: give a weapon, suppressor on the weapon in hand, unlimited ammo" width="400"> | <img src="media/menu_extras.png" alt="Extras tab: no ragdoll, vehicle god mode, instant repair, never wanted, freeze mental state, night time, teleport to map marker" width="400"> |
+
+*These pictures show custom settings. By default, every volume, echo and effect is at 100% and the style is Subtle.*
+
 ## What you need
 
 - Your own copy of GTA VI, version 1.0.2.1, already running on your PC with one of the launchers listed below. Nothing from the game is provided here.
