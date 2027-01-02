@@ -2,6 +2,10 @@
 
 **A sound, muzzle flash and smoke overhaul for GTA VI (PC, story mode).**
 
+<video src="https://raw.githubusercontent.com/xKZT7/KZT-Realistic-Weapons/main/media/showcase.mp4" controls width="100%"></video>
+
+*Turn the sound on. Warning: flashing lights.*
+
 ### [Download the latest version](../../releases)
 
 Take the file `KZT_Realistic_Weapons_….zip`. Do not take "Source code": GitHub adds it by itself and it does not contain the mod.
