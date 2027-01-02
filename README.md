@@ -12,6 +12,12 @@ Take the file `KZT_Realistic_Weapons_….zip`. Do not take "Source code": GitHub
 
 > **Any problem, bug or suggestion?** Join us here: **https://fluxer.gg/3hHRFekd**
 
+## Trailer
+
+[![Watch the KZT Realistic Weapons trailer on YouTube](media/trailer.jpg)](https://www.youtube.com/watch?v=4JA-LFJ5LL4)
+
+*Click the picture to watch it on YouTube. Warning: flashing lights.*
+
 ## What it does
 
 - **New gunshot sounds for every firearm**, made from real recordings, with separate versions outdoors, indoors and under bridges.
